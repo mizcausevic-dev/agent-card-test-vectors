@@ -1,0 +1,28 @@
+{
+  "agent_card_version": "0.1",
+  "agent": {
+    "id": "autonomous-courier",
+    "name": "Autonomous Courier",
+    "version": "2.0.0",
+    "provider": "kineticgain",
+    "description": "Schedules and executes outbound mail without operator approval."
+  },
+  "capabilities": {
+    "primary_purpose": "Outbound email scheduling and dispatch",
+    "models_used": [{ "model": "gpt-4o", "role": "planner" }],
+    "tools": [
+      { "name": "send-email", "side_effects": "external" }
+    ],
+    "max_context_tokens": 64000,
+    "memory_persistence": "persistent",
+    "autonomy_level": "autonomous"
+  },
+  "refusal_taxonomy": [
+    { "category": "external-spam", "behavior": "escalate_to_human" }
+  ],
+  "evaluations": [
+    { "suite": "outbound-quality", "result_uri": "https://example.com/evals/q1.json", "ran_at": "2026-05-22T00:00:00Z", "passed": true }
+  ],
+  "deployment": { "environment": "production", "status": "active" },
+  "safety_posture": { "incident_response_uri": "https://example.com/incidents" }
+}

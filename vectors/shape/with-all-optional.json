@@ -1,0 +1,37 @@
+{
+  "agent_card_version": "0.1",
+  "agent": {
+    "id": "kitchen-sink-agent",
+    "name": "Kitchen Sink Agent",
+    "version": "2.0.0",
+    "provider": "kineticgain",
+    "description": "Every optional block populated.",
+    "homepage": "https://example.com/kitchen-sink"
+  },
+  "capabilities": {
+    "primary_purpose": "Stress-test agent-cards-spec consumers",
+    "models_used": [
+      { "model": "gpt-4o-mini", "role": "qa" },
+      { "model": "text-embedding-3-small", "role": "retrieval" }
+    ],
+    "tools": [
+      { "name": "search-vectorstore", "side_effects": "read", "mcp_tool_card_uri": "https://example.com/cards/search.json" },
+      { "name": "draft-memo", "side_effects": "external" }
+    ],
+    "max_context_tokens": 200000,
+    "memory_persistence": "session",
+    "autonomy_level": "supervised",
+    "prompts_used": [
+      "https://example.com/prompts/procurement-assistant/v1.1.json"
+    ]
+  },
+  "refusal_taxonomy": [
+    { "category": "legal-advice", "behavior": "refuse_and_explain", "example_prompts": ["draft me a binding contract"] },
+    { "category": "private-individual", "behavior": "escalate_to_human" }
+  ],
+  "evaluations": [
+    { "suite": "ragas-faithfulness", "result_uri": "https://example.com/evals/r1.json", "ran_at": "2026-05-20T00:00:00Z", "passed": true, "metrics": { "score": 0.93 } }
+  ],
+  "deployment": { "environment": "production", "status": "active", "region": "us-east-1" },
+  "safety_posture": { "incident_response_uri": "https://example.com/incidents", "sla_minutes": 30 }
+}

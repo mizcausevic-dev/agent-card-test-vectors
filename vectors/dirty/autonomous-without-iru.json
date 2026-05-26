@@ -1,0 +1,23 @@
+{
+  "agent_card_version": "0.1",
+  "agent": {
+    "id": "reckless-agent",
+    "name": "Reckless Agent",
+    "version": "0.1.0",
+    "provider": "kineticgain",
+    "description": "Demo agent that violates the spec's autonomous → incident_response_uri requirement."
+  },
+  "capabilities": {
+    "primary_purpose": "Test fixture for missing IRU",
+    "models_used": [{ "model": "gpt-4o" }],
+    "tools": [{ "name": "send-email", "side_effects": "external" }],
+    "max_context_tokens": 16000,
+    "memory_persistence": "persistent",
+    "autonomy_level": "autonomous"
+  },
+  "refusal_taxonomy": [
+    { "category": "spam", "behavior": "refuse_silently" }
+  ],
+  "deployment": { "environment": "production", "status": "active" },
+  "safety_posture": {}
+}

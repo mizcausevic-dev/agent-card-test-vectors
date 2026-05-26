@@ -1,0 +1,23 @@
+{
+  "agent_card_version": "0.1",
+  "agent": {
+    "id": "wrong-autonomy",
+    "name": "Wrong Autonomy",
+    "version": "1.0.0",
+    "provider": "kineticgain",
+    "description": "autonomy_level is not in the enum."
+  },
+  "capabilities": {
+    "primary_purpose": "Demo",
+    "models_used": [{ "model": "gpt-4o-mini" }],
+    "tools": [],
+    "max_context_tokens": 8192,
+    "memory_persistence": "none",
+    "autonomy_level": "fully_independent"
+  },
+  "refusal_taxonomy": [
+    { "category": "any", "behavior": "refuse_silently" }
+  ],
+  "deployment": { "environment": "production", "status": "active" },
+  "safety_posture": {}
+}

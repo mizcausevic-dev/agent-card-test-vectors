@@ -1,0 +1,25 @@
+{
+  "agent_card_version": "0.1",
+  "agent": {
+    "id": "missing-side-effects",
+    "name": "Missing Side-Effects",
+    "version": "1.0.0",
+    "provider": "kineticgain",
+    "description": "ToolUse entry is missing the required side_effects field."
+  },
+  "capabilities": {
+    "primary_purpose": "Demo",
+    "models_used": [{ "model": "gpt-4o-mini" }],
+    "tools": [
+      { "name": "search" }
+    ],
+    "max_context_tokens": 8192,
+    "memory_persistence": "none",
+    "autonomy_level": "assistive"
+  },
+  "refusal_taxonomy": [
+    { "category": "any", "behavior": "refuse_silently" }
+  ],
+  "deployment": { "environment": "production", "status": "active" },
+  "safety_posture": {}
+}
